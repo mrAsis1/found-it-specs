@@ -15,10 +15,14 @@ found-it-ecosystem/                   # Parent local agent workspace (NOT a git 
 │   ├── business-logic-v1.0.md        # Initial MVP requirements draft
 │   ├── business-logic-v1.1-proposed.md # AI-reviewed gap analysis & proposed MVP revisions
 │   ├── business-logic-v1.1.md        # Approved MVP business logic baseline (Procedure 4.7)
+│   ├── db-design-choices.md          # Dual-key (id vs *_uuid) and migration versioning rules
 │   ├── git-guidelines.md             # Commit message & maturity-based versioning standard
 │   ├── sense-making.md               # Environmental scanning prompt instructions
-│   ├── planning/                     # (Procedure 5) Environmental scanning outputs (sense-making.csv/.md)
-│   ├── db-schema/                    # (Procedure 6) Supabase PostgreSQL idempotent SQL schemas (v1.0.0.sql)
+│   ├── planning/                     # Environmental scanning outputs (Procedure 5)
+│   │   ├── sense-making.csv          # 21 verified STEEPLE findings & APA 7th references
+│   │   └── sense-making.md           # Markdown CSV code-block deliverable
+│   ├── db-schema/                    # Supabase PostgreSQL idempotent SQL schemas (Procedure 6)
+│   │   └── v1.0.0.sql                # Initial idempotent MVP schema
 │   └── skills/                       # Living engineering handbook (00_INDEX.md .. 16_ENGINEERING_PRINCIPLES.md)
 ├── found-it-web/                     # Git repo (Prefix: WFI) — React + TypeScript front-end & compliance UI
 │   └── AGENTS.md                     # Repo role description

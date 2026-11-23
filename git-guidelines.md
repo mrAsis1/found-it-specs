@@ -522,33 +522,33 @@ Follow these rules whenever you create release tags for a repository:
 
 | Tag | ISO week | Release date | Commit |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| `AFI.01.0.001` | 2026-W47 | 2026-11-20 | `97d4268` |
 
-Next release: **`AFI.01.0.001`**.
+Next release: **`AFI.01.0.002`**.
 
 #### found-it-web — web front-end (WFI)
 
 | Tag | ISO week | Release date | Commit |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| `WFI.01.0.001` | 2026-W47 | 2026-11-20 | `c822769` |
 
-Next release: **`WFI.01.0.001`**.
+Next release: **`WFI.01.0.002`**.
 
 #### found-it-api — back-end api (BFI)
 
 | Tag | ISO week | Release date | Commit |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| `BFI.01.0.001` | 2026-W47 | 2026-11-20 | `8f376f5` |
 
-Next release: **`BFI.01.0.001`**.
+Next release: **`BFI.01.0.002`**.
 
 #### found-it-specs — specifications (SFI)
 
 | Tag | ISO week | Release date | Commit |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| `SFI.01.0.001` | 2026-W47 | 2026-11-20 | `8d00f85` |
 
-Next release: **`SFI.01.0.001`**.
+Next release: **`SFI.01.0.002`**.
 
 Tags follow the same derivation rules above. Once the first weekly release is
 cut, record it here in the same format.
