@@ -2,7 +2,7 @@
 
 **Purpose:** Numbered, quotable engineering rules that govern every design, specification, and code change in `found-it-ecosystem`.
 
-**Confidence note:** verified against `found-it-ecosystem/handoff.md`, `found-it-specs/git-guidelines.md`, and CSci 135 Module 2 guidelines on 2026-11-17.
+**Confidence note:** verified against `found-it-ecosystem/handoff.md`, `found-it-specs/development/git-guidelines.md`, and CSci 135 Module 2 guidelines on 2026-11-17.
 
 ## Principles
 
@@ -23,7 +23,7 @@
    - *Evidence / Source:* CSci 135 Module 2 Design Guidelines (`01_ARCHITECTURE.md`, `09_SECURITY.md`).
 
 5. **Keep the MVP lean enough to ship and verify end-to-end.**
-   - *Reasoning:* Over-engineering with nice-to-have features delays time-to-market and multiplies cross-repo maintenance across Web, API, and Android. Every feature in `business-logic-v1.x.md` must directly serve reporting, discovering, confirming, or safely recovering local items/sightings.
+   - *Reasoning:* Over-engineering with nice-to-have features delays time-to-market and multiplies cross-repo maintenance across Web, API, and Android. Every feature in `analysis/business-logic-v1.x.md` must directly serve reporting, discovering, confirming, or safely recovering local items/sightings.
    - *Evidence / Source:* CSci 135 Procedure 4.5 (`14_DEVELOPER_WORKFLOWS.md`).
 
 6. **Trust the code over any document, including this one.**

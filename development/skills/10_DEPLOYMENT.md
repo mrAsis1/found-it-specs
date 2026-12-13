@@ -2,7 +2,7 @@
 
 **Purpose:** Govern branch promotions (`main` → `beta` → `release` → production), weekly build tags, and cross-repository release order for `found-it`.
 
-**Confidence note:** verified against `found-it-specs/git-guidelines.md` on 2026-11-17. The code wins (see 16).
+**Confidence note:** verified against `found-it-specs/development/git-guidelines.md` on 2026-11-17. The code wins (see 16).
 
 ## Ecosystem Tag Prefixes
 
@@ -19,7 +19,7 @@ Every repository shares the ecosystem short code `FI`:
 
 When shipping a cross-cutting change, deploy or promote in strict dependency order:
 
-1. **`found-it-specs` (`SFI`):** Finalize and commit `business-logic-v1.x.md` and `db-schema/v1.x.y.sql`.
+1. **`found-it-specs` (`SFI`):** Finalize and commit `analysis/business-logic-v1.x.md` and `design/db-schema/v1.x.y.sql`.
 2. **Supabase PostgreSQL:** Apply the idempotent SQL migration (`v1.x.y.sql`) and verify schema integrity.
 3. **`found-it-api` (`BFI`):** Deploy backend API changes supporting the new schema while maintaining backward compatibility for active clients.
 4. **`found-it-web` (`WFI`) & `found-it-android` (`AFI`):** Ship client updates consuming the new `found-it-api` endpoints.
@@ -32,7 +32,7 @@ main (Dev + Unit Tests) ──► beta (QA System Testing) ──► release (Al
 ```
 
 1. **`main`:** Active feature development and developer unit testing. Never cut release tags from `main` once `release` exists for candidate testing.
-2. **`beta`:** QA validates the system against major product claims in `business-logic-v1.x.md`.
+2. **`beta`:** QA validates the system against major product claims in `analysis/business-logic-v1.x.md`.
 3. **`release`:** Bundled builds published for independent integration testing (`a` → `b` → `rc`, with defect iterations `a2`, `b2`, `rc2`).
 
 ## Weekly Release Tag Checklist (`<prefix>.0X.Y.00Z`)
@@ -40,4 +40,4 @@ main (Dev + Unit Tests) ──► beta (QA System Testing) ──► release (Al
 - [ ] Is it **Friday 5:00 PM or later** on the local clock (or a completed past ISO week)? **Never tag an ongoing week before Friday 5:00 PM.**
 - [ ] Did the repository have at least one commit during that ISO week (Monday–Sunday)? **No commits = no tag and no consumed build number.**
 - [ ] Does `001` anchor to the ISO week of the repository's very first commit?
-- [ ] After creating the annotated tag, did you record the tag, ISO week, release date, and commit hash in `found-it-specs/git-guidelines.md` (see 04 #4)?
+- [ ] After creating the annotated tag, did you record the tag, ISO week, release date, and commit hash in `found-it-specs/development/git-guidelines.md` (see 04 #4)?

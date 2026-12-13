@@ -44,5 +44,5 @@ Add raw observations, traps, or new lockstep sets to `INBOX.md` immediately usin
 
 ## Changelog (Newest First)
 
-- **2026-11-23:** Updated project structure and database skills after completing Procedure 5 (`planning/sense-making.csv` & `planning/sense-making.md`), Procedure 6 (`db-design-choices.md` & `db-schema/v1.0.0.sql`), and `2026-W47` initial weekly release tags (`AFI.01.0.001`, `WFI.01.0.001`, `BFI.01.0.001`, `SFI.01.0.001`).
-- **2026-11-17:** Initial generation of `found-it-specs/skills/` from `handoff.md` during CSci 135 Learning Task 2 (Procedure 4.1).
+- **2026-11-23:** Updated project structure and database skills after completing Procedure 5 (`planning/sense-making.csv` & `planning/sense-making.md`), Procedure 6 (`design/db-design-choices.md` & `design/db-schema/v1.0.0.sql`), and `2026-W47` initial weekly release tags (`AFI.01.0.001`, `WFI.01.0.001`, `BFI.01.0.001`, `SFI.01.0.001`).
+- **2026-11-17:** Initial generation of `found-it-specs/development/skills/` from `handoff.md` during CSci 135 Learning Task 2 (Procedure 4.1).

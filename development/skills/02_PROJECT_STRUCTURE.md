@@ -12,18 +12,23 @@ found-it-ecosystem/                   # Parent local agent workspace (NOT a git 
 ├── handoff.md                        # Senior engineer knowledge-transfer specification
 ├── found-it-specs/                   # Git repo (Prefix: SFI) — Specifications & governance
 │   ├── AGENTS.md                     # Repo role description
-│   ├── business-logic-v1.0.md        # Initial MVP requirements draft
-│   ├── business-logic-v1.1-proposed.md # AI-reviewed gap analysis & proposed MVP revisions
-│   ├── business-logic-v1.1.md        # Approved MVP business logic baseline (Procedure 4.7)
-│   ├── db-design-choices.md          # Dual-key (id vs *_uuid) and migration versioning rules
-│   ├── git-guidelines.md             # Commit message & maturity-based versioning standard
-│   ├── sense-making.md               # Environmental scanning prompt instructions
-│   ├── planning/                     # Environmental scanning outputs (Procedure 5)
-│   │   ├── sense-making.csv          # 21 verified STEEPLE findings & APA 7th references
-│   │   └── sense-making.md           # Markdown CSV code-block deliverable
-│   ├── db-schema/                    # Supabase PostgreSQL idempotent SQL schemas (Procedure 6)
-│   │   └── v1.0.0.sql                # Initial idempotent MVP schema
-│   └── skills/                       # Living engineering handbook (00_INDEX.md .. 16_ENGINEERING_PRINCIPLES.md)
+│   ├── planning/                     # MVP focus, scope, sense-making, feasibility
+│   │   ├── sense-making-prompt.md    # Earlier environmental scanning prompt instructions
+│   │   ├── sense-making.csv          # Verified STEEPLE findings & APA 7th references
+│   │   └── sense-making.md           # Environmental scanning deliverable
+│   ├── analysis/                     # Business logic, requirements, use cases
+│   │   ├── business-logic-v1.0.md
+│   │   ├── business-logic-v1.1-proposed.md
+│   │   └── business-logic-v1.1.md
+│   ├── design/                       # Architecture, DB schema, design choices
+│   │   ├── db-design-choices.md
+│   │   └── db-schema/v1.0.0.sql
+│   ├── development/                  # Engineering guides, skills, git rules
+│   │   ├── git-guidelines.md
+│   │   └── skills/                   # Living engineering handbook (00_INDEX.md .. 16_ENGINEERING_PRINCIPLES.md)
+│   ├── deployment/.gitkeep           # Environment & release rules
+│   ├── testing/.gitkeep              # Test cases & traceability audits
+│   └── maintenance/.gitkeep          # Handoff guides & product glossary
 ├── found-it-web/                     # Git repo (Prefix: WFI) — React + TypeScript front-end & compliance UI
 │   └── AGENTS.md                     # Repo role description
 ├── found-it-api/                     # Git repo (Prefix: BFI) — Back-end API mediating Supabase & clients
@@ -36,8 +41,8 @@ found-it-ecosystem/                   # Parent local agent workspace (NOT a git 
 
 | Artifact | Must Go In | Must Never Go In |
 |---|---|---|
-| Business requirements & revisions | `found-it-specs/business-logic-v1.x.md` | Application repos (`-web`, `-api`, `-android`) |
-| SQL schema snapshots & migrations | `found-it-specs/db-schema/v1.x.y.sql` | Unversioned ad-hoc scripts outside `found-it-specs` |
+| Business requirements & revisions | `found-it-specs/analysis/business-logic-v1.x.md` | Application repos (`-web`, `-api`, `-android`) |
+| SQL schema snapshots & migrations | `found-it-specs/design/db-schema/v1.x.y.sql` | Unversioned ad-hoc scripts outside `found-it-specs` |
 | Environmental scanning outputs | `found-it-specs/planning/` | Root of `found-it-specs/` |
 | Regulatory compliance pages (DPA, consent, privacy policy) | `found-it-web/` | Hardcoded Android-only views without web parity |
 | Supabase service-role interactions & privacy filters | `found-it-api/` | `found-it-web/` or `found-it-android/` client bundles |
@@ -46,7 +51,7 @@ found-it-ecosystem/                   # Parent local agent workspace (NOT a git 
 ## Naming Conventions That Carry Meaning
 
 1. **Repository Names (`found-it-<product>`):** Always lowercase `kebab-case` prefixed with the approved project code name (`found-it`).
-2. **Spec Versioning (`business-logic-v1.0.md` → `v1.1-proposed.md` → `v1.1.md`):** `-proposed` denotes an unapproved candidate awaiting human review; never treat `-proposed` as the active baseline for schema generation until approved into `v1.1.md`. *Miss → Generating database tables for unapproved features.*
+2. **Spec Versioning (`analysis/business-logic-v1.0.md` → `v1.1-proposed.md` → `v1.1.md`):** `-proposed` denotes an unapproved candidate awaiting human review; never treat `-proposed` as the active baseline for schema generation until approved into `v1.1.md`. *Miss → Generating database tables for unapproved features.*
 3. **Database Schema Versioning (`v1.0.0.sql`):**
    - Patch bump (`v1.0.0` → `v1.0.1`): Forward migration when a developer/agent adds or alters tables.
    - Minor bump (`v1.0.0` → `v1.1.0`): Full SQL snapshot exported from Supabase to local.

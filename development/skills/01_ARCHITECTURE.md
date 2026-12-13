@@ -12,7 +12,7 @@
 
 | Component (Repository) | Tag Prefix | Owns | Must Never Own |
 |---|---|---|---|
-| `found-it-specs` | `SFI` | Business logic (`business-logic-v1.x.md`), database schemas (`db-schema/v1.x.y.sql`), git guidelines, environmental scanning (`planning/`), and engineering skills (`skills/`). | Executable application runtime code or secrets. |
+| `found-it-specs` | `SFI` | Business logic (`analysis/business-logic-v1.x.md`), database schemas (`design/db-schema/v1.x.y.sql`), git guidelines, environmental scanning (`planning/`), and engineering skills (`development/skills/`). | Executable application runtime code or secrets. |
 | `found-it-web` | `WFI` | React + TypeScript front-end web application, regulatory compliance views (Data Privacy Act disclosures, consent management, terms), and web user flows. | Direct Supabase service-role credentials or unmediated database mutations. |
 | `found-it-api` | `BFI` | Backend web API mediating between `found-it-web` / `found-it-android` and the Supabase database API; enforces auth verification, coordinate fuzzing, TTL expiration, and moderation hits. | UI presentation logic or unvalidated pass-through SQL. |
 | `found-it-android` | `AFI` | Android mobile client for field reporting, camera capture, and hyperlocal sighting discovery, with local SQLite/Room offline caching synced via `*_uuid`. | Direct database credentials or raw unfuzzed GPS persistence of other users. |

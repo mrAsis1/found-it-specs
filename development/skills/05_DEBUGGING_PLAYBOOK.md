@@ -37,7 +37,7 @@ foreach ($dir in @("found-it-android", "found-it-api", "found-it-specs", "found-
     git -C $dir status -s
 }
 
-# Verify commit subject length (must be <= 50 chars per git-guidelines.md)
+# Verify commit subject length (must be <= 50 chars per development/git-guidelines.md)
 foreach ($dir in @("found-it-android", "found-it-api", "found-it-specs", "found-it-web")) {
     $msg = git -C $dir log -1 --pretty=%s
     Write-Host "$dir ($($msg.Length) chars): $msg"

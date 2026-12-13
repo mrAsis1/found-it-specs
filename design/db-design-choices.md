@@ -18,10 +18,10 @@ Every entity table in the ecosystem separates physical server indexing from logi
 
 ## 2. Schema Versioning & Migration Behavior
 
-All SQL schema scripts reside in `found-it-specs/db-schema/` and follow a strict semantic versioning rule (`vMAJOR.MINOR.PATCH.sql`) distinguishing iterative migrations from full database exports:
+All SQL schema scripts reside in `found-it-specs/design/db-schema/` and follow a strict semantic versioning rule (`vMAJOR.MINOR.PATCH.sql`) distinguishing iterative migrations from full database exports:
 
 - **Initial MVP Baseline (`v1.0.0.sql`):**
-  - The complete, idempotent MVP database schema supporting all user levels (`A`–`E`), core tables, triggers, views, and privacy layers defined in `business-logic-v1.1.md`.
+  - The complete, idempotent MVP database schema supporting all user levels (`A`–`E`), core tables, triggers, views, and privacy layers defined in `analysis/business-logic-v1.1.md`.
 - **Forward Migrations (`v1.0.0` $\rightarrow$ `v1.0.1` $\rightarrow$ `v1.0.2` ...):**
   - Bump the **PATCH** version (`00Z`) whenever a developer or AI agent adds or alters tables, columns, indexes, triggers, or policies in code.
 - **Full SQL Snapshots (`v1.0.0` $\rightarrow$ `v1.1.0` $\rightarrow$ `v1.2.0` ...):**
@@ -31,7 +31,7 @@ All SQL schema scripts reside in `found-it-specs/db-schema/` and follow a strict
 
 ## 3. Idempotency Requirement
 
-Every `.sql` file in `found-it-specs/db-schema/` must be **100% idempotent** so it can be executed repeatedly against a local or hosted Supabase PostgreSQL instance without failing:
+Every `.sql` file in `found-it-specs/design/db-schema/` must be **100% idempotent** so it can be executed repeatedly against a local or hosted Supabase PostgreSQL instance without failing:
 
 - Use `CREATE EXTENSION IF NOT EXISTS ...`
 - Wrap `CREATE TYPE` statements inside `DO $$ BEGIN ... EXCEPTION WHEN duplicate_object THEN NULL; END $$;` blocks.
@@ -42,7 +42,7 @@ Every `.sql` file in `found-it-specs/db-schema/` must be **100% idempotent** so 
 
 ## 4. Privacy, Safety & Regulatory Compliance by Design
 
-To enforce the **Required Solution Layers** in `business-logic-v1.1.md` at the database layer:
+To enforce the **Required Solution Layers** in `analysis/business-logic-v1.1.md` at the database layer:
 
 1. **Location Protection (Coordinate Fuzzing & EXIF Stripping):**
    - `item_posts` stores only fuzzed coordinates (`fuzzed_lat`, `fuzzed_lng` rounded to approximate ~110m–250m zones via database trigger) linked to a `campus_zones(zone_uuid)` record, plus an `exif_stripped = TRUE` check constraint. Raw high-precision GPS coordinates are never persisted.

@@ -6,14 +6,14 @@
 
 ---
 
-## Executive Gap Analysis on `business-logic-v1.0.md` (For Team Review)
+## Executive Gap Analysis on `analysis/business-logic-v1.0.md` (For Team Review)
 
-Before locking `business-logic-v1.1.md` and proceeding to Procedure 5 (Environmental Scanning) and Procedure 6 (Database Schema), we analyzed `business-logic-v1.0.md` against the CSci 135 Design Guidelines, Required Solution Layers, and multi-repo architecture (`found-it-web`, `found-it-api`, `found-it-android`, `found-it-specs`).
+Before locking `analysis/business-logic-v1.1.md` and proceeding to Procedure 5 (Environmental Scanning) and Procedure 6 (Database Schema), we analyzed `analysis/business-logic-v1.0.md` against the CSci 135 Design Guidelines, Required Solution Layers, and multi-repo architecture (`found-it-web`, `found-it-api`, `found-it-android`, `found-it-specs`).
 
 ### 1. Gaps Identified in `v1.0` to Complete the MVP
 1. **Missing Anti-Fraud Claim Verification Mechanism:** In a lost-and-found app without monetary deposits or reputation scores, how does a finder verify the true owner of a found item?
    - *Proposed Fix:* Require the finder of a "Found" item to specify a **hidden verification prompt / drop-off desk detail** (e.g., "What sticker is on the back of the calculator?" or "Turned over to Guard House B") so claimants prove ownership or retrieve from a designated safe drop-off point without needing an over-engineered real-time DM chat system.
-2. **Unspecified Retention TTLs & Location Fuzzing Radiuses:** `v1.0` states posts are "time-limited" and "fuzzed" but does not define concrete bounds needed for `db-schema/v1.0.0.sql`.
+2. **Unspecified Retention TTLs & Location Fuzzing Radiuses:** `v1.0` states posts are "time-limited" and "fuzzed" but does not define concrete bounds needed for `design/db-schema/v1.0.0.sql`.
    - *Proposed Fix:* Define explicit default TTLs by post type (**Sightings:** 24 hours; **Lost/Found Items:** 14 days, renewable once; hard anonymization/purge after 30 days) and explicit location protection (**~100m–250m grid snapping / named campus zone** plus automatic EXIF GPS stripping on photo upload).
 3. **Unclear Guest (`Level E`) vs. Contributor (`Level D`) Information Boundary:** If Guests can view everything, scrapers can harvest found-item details to make false claims.
    - *Proposed Fix:* Guests (`E`) can browse approximate zone pins, categories, and truncated summaries, but must authenticate as Contributors (`D`) via Google Sign-In to view full item descriptions, submit a claim verification answer, or log sightings.
@@ -31,7 +31,7 @@ To prevent scope creep and ship a tight, reliable MVP across Web, API, and Andro
 
 ---
 
-## Proposed `business-logic-v1.1.md` Content
+## Proposed `analysis/business-logic-v1.1.md` Content
 
 ## Project Details
 

@@ -15,7 +15,7 @@
 |---|---|---|
 | `found-it-web` | React + TypeScript | Required front-end stack per project title and `found-it-web/AGENTS.md`; provides type-safe UI and regulatory compliance views. |
 | `found-it-api` | TypeScript / Node.js REST API + `@supabase/supabase-js` | Mediates between Web/Android clients and Supabase (`found-it-api/AGENTS.md`), sharing domain types with `found-it-web`. |
-| Database & Auth | Supabase (PostgreSQL + Google Sign-In OAuth) | Required by `found-it-api/AGENTS.md` and `business-logic-v1.0.md` Requirement #1. |
+| Database & Auth | Supabase (PostgreSQL + Google Sign-In OAuth) | Required by `found-it-api/AGENTS.md` and `analysis/business-logic-v1.0.md` Requirement #1. |
 | `found-it-android` | Native Android (Kotlin) | Required mobile platform (`found-it-android/AGENTS.md`) for on-the-go sighting and lost-and-found reporting. |
 
 ## Deliberate Rejections

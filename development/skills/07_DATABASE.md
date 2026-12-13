@@ -18,19 +18,19 @@ Every core entity table in Supabase PostgreSQL **must** maintain two distinct id
 
 ## Constraints & Privacy Invariants
 
-1. **Idempotent Schema Definitions:** Every SQL script in `found-it-specs/db-schema/` must be idempotent (`CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`, `DO $$ BEGIN ... EXCEPTION WHEN duplicate_object THEN NULL; END $$;`) so it can be re-run safely on Supabase.
+1. **Idempotent Schema Definitions:** Every SQL script in `found-it-specs/design/db-schema/` must be idempotent (`CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`, `DO $$ BEGIN ... EXCEPTION WHEN duplicate_object THEN NULL; END $$;`) so it can be re-run safely on Supabase.
 2. **Location Protection (Fuzzed Coordinates Only):** Tables storing item sightings or lost/found pins must store fuzzed/approximate coordinates (`fuzzed_lat`, `fuzzed_lng`, `location_label` or grid cell) and never store continuous per-user GPS history tables. *Miss → Creates a per-user location trail violating Required Solution Layers.*
 3. **Retention Limits (TTL):** All sighting and lost/found post tables must include `created_at TIMESTAMPTZ NOT NULL DEFAULT now()` and `expires_at TIMESTAMPTZ NOT NULL` so expired records are automatically excluded from active feeds and purged/archived past retention windows.
 4. **Strike-Based Moderation (No Public Karma):** User and post moderation uses internal community-guideline hit counters (e.g., `guideline_strikes INT NOT NULL DEFAULT 0`, `moderation_status`), never public reputation/karma points or financial reward columns.
 5. **Explicit Data-Resale Consent:** User profile/consent records must store explicit opt-in consent (`data_resale_consent BOOLEAN NOT NULL DEFAULT FALSE`, `consent_updated_at TIMESTAMPTZ`), defaulting strictly to `FALSE`.
 
-## Schema Versioning & Migration Strategy (`found-it-specs/db-schema/`)
+## Schema Versioning & Migration Strategy (`found-it-specs/design/db-schema/`)
 
 | Change Type | Version Bump | Example | When Used |
 |---|---|---|---|
-| Initial MVP Schema | `v1.0.0.sql` | `db-schema/v1.0.0.sql` | First complete idempotent MVP schema (Procedure 6) |
-| Forward Migration | Patch (`v1.0.0` → `v1.0.1` → `v1.0.2`) | `db-schema/v1.0.1.sql` | Developer or AI agent adds or alters tables/columns |
-| Full SQL Snapshot | Minor (`v1.0.0` → `v1.1.0` → `v1.2.0`) | `db-schema/v1.1.0.sql` | Developer exports full schema snapshot from Supabase to local |
+| Initial MVP Schema | `v1.0.0.sql` | `design/db-schema/v1.0.0.sql` | First complete idempotent MVP schema (Procedure 6) |
+| Forward Migration | Patch (`v1.0.0` → `v1.0.1` → `v1.0.2`) | `design/db-schema/v1.0.1.sql` | Developer or AI agent adds or alters tables/columns |
+| Full SQL Snapshot | Minor (`v1.0.0` → `v1.1.0` → `v1.2.0`) | `design/db-schema/v1.1.0.sql` | Developer exports full schema snapshot from Supabase to local |
 
 ## Dangerous Operations
 
