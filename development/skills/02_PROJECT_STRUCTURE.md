@@ -13,7 +13,6 @@ found-it-ecosystem/                   # Parent local agent workspace (NOT a git 
 ├── found-it-specs/                   # Git repo (Prefix: SFI) — Specifications & governance
 │   ├── AGENTS.md                     # Repo role description
 │   ├── planning/                     # MVP focus, scope, sense-making, feasibility
-│   │   ├── sense-making-prompt.md    # Earlier environmental scanning prompt instructions
 │   │   ├── sense-making.csv          # Verified STEEPLE findings & APA 7th references
 │   │   └── sense-making.md           # Environmental scanning deliverable
 │   ├── analysis/                     # Business logic, requirements, use cases
