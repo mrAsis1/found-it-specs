@@ -28,16 +28,16 @@ TEAM: 404 Not Found
 
 ## Functional Requirements
 1. Google Sign-In Authentication: The system shall allow the users to register, sign in, and sign out securely via Google Sign-In and Supabase Auth.
-2. Account and Role Management: The system shall allow the users with administrator privileges to view accounts, assign user levels, and restrict offending contributors.
-2. Zone and Category Configuration: The system shall allow the users with administrator privileges to create and update approximate campus zones and item categories.
+2. Account and Role Management: The system shall allow the users to view accounts, assign user levels, and restrict offending contributors when authorized as administrators.
+2. Zone and Category Configuration: The system shall allow the users to create and update approximate campus zones and item categories when authorized as administrators.
 3. Hyperlocal Feed and Map Browsing: The system shall allow the users to filter active, non-expired lost, found, and sighting posts by type, category, and approximate zone.
-3.1. Guest Summary Access: The system shall allow the users without an active login to view fuzzed zone pins and truncated post summaries.
+3.1. Guest Summary Access: The system shall allow the users to view fuzzed zone pins and truncated post summaries without an active login.
 4. Location-Fuzzed Post Creation: The system shall allow the users to submit lost, found, and sighting posts with category tags, optional photos, and approximate zone pins.
 4.1. Metadata Stripping and Retention TTL: The system shall allow the users to rely on automatic server-side EXIF removal, coordinate fuzzing, and post expiration assignment.
 5. Sighting Confirmation: The system shall allow the users to mark active hyperlocal sightings as still present to refresh visibility.
 5. Structured Claim Resolution: The system shall allow the users to submit ownership verification answers or drop-off desk confirmations without bounties or credits.
 6. Community Post Flagging: The system shall allow the users to flag posts that violate community guidelines and automatically quarantine posts reaching three flags.
-6. Guideline-Hit Moderation: The system shall allow the users with moderator privileges to review quarantined posts and record internal guideline strikes.
+6. Guideline-Hit Moderation: The system shall allow the users to review quarantined posts and record internal guideline strikes when authorized as moderators.
 7. Privacy and Consent Management: The system shall allow the users to inspect retention policies, delete their own active posts, and toggle explicit data-resale consent.
-8. Institutional Desk and Sponsor Management: The system shall allow the users with administrator privileges to configure institutional desk subscriptions, campus sponsor banners, and k-anonymous reports.
+8. Institutional Desk and Sponsor Management: The system shall allow the users to configure institutional desk subscriptions, campus sponsor banners, and k-anonymous reports when authorized as administrators.
 ```
